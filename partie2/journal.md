@@ -1,0 +1,1 @@
+# Journal de bord – HAI716I Projet 2, partie 2 (sujet B : le jeu du tee-shirt)
