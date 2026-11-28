@@ -1,0 +1,52 @@
+import random 
+
+COULEURS = ['R' , 'B']
+
+# 1) Les agents et la population(=une liste d'agents)
+def creer_population(n):
+    population = []
+    for i in range(n):
+        #1er tour chaque agent porte une couleur au hasard 
+        couleur = random.choice(COULEURS)
+        agent = {'couleur' : couleur, 'memoire': []}
+        population.append(agent)
+    return population 
+
+#vraie si tous les agents portent la meme couleur(la partie est finie)
+def tous_pareils(population):
+    premiere = population[0]['couleur']
+    for agent in population:
+        if agent['couleur'] !=premiere:
+            return False 
+    return True
+
+GAIN_GAGNE = 1 # meme couleur que le partenaire 
+GAIN_PERDU = 0 #couleur diff
+
+# 2) Un tour de jeu
+#regle: une fonction qui recoit(memoire,couleur_actuelle) et renvoie la nouvelle couleur
+def jouer_tour(population, regle, m): 
+    random.shuffle(population) # random.shuffle mélange la liste au hasard
+    for i in range (0, len(population), 2):
+        a = population[i]
+        b = population[i+1]
+        if a['couleur']==b['couleur']:
+            gain = GAIN_GAGNE
+        else: 
+            gain = GAIN_PERDU
+
+    #chacun ne retient que ce qu'il a vu 
+        a['memoire'].append((a['couleur'], b['couleur'], gain))
+        b['memoire'].append((b['couleur'], a['couleur'], gain))
+
+    #memoire limitee: si elle dépasse m tours, on enlève le plus ancien
+        if len (a['memoire']) > m:
+            a['memoire'].pop(0)
+        if len(b['memoire']) > m:
+            b['memoire'].pop(0)
+
+
+    for agent in population :
+        agent['couleur'] = regle(agent['memoire'], agent['couleur'])
+
+
