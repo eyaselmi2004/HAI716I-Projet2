@@ -48,3 +48,25 @@ Je compare donc **trois configurations** : MAJORITÉ, RÉCOMPENSE (défaite -1) 
 - Elles devraient converger dans presque toutes les parties, en quelques dizaines de tours : une petite majorité de départ due au hasard est vue plus souvent, donc rejointe, donc renforcée.
 - RÉCOMPENSE(0) devrait souvent **ne pas converger**, à cause du blocage.
 - **Quelle couleur l'emporte ?** Environ moitié rouge, moitié bleu : le jeu est symétrique, c'est la couleur un peu plus nombreuse au départ, par hasard, qui devrait gagner.
+
+### Résultats
+
+Commande : `cd partie2` puis `py etape1.py` (100 agents, mémoire 10, 1000 tours max, graines 0 à 99)
+
+![Résultats de l'étape 1](captures/etape1.png)
+
+| Configuration | Convergées | Tours (moyenne / min / max) | Rouge / Bleu |
+|---|---|---|---|
+| MAJORITÉ | 100 / 100 | 21,3 / 9 / 43 | 57 / 43 |
+| RÉCOMPENSE (défaite -1) | 100 / 100 | 21,3 / 9 / 43 | 57 / 43 |
+| RÉCOMPENSE (défaite 0) | 0 / 100 | — | — |
+
+### Comparaison avec ma prédiction : juste
+
+- MAJORITÉ et RÉCOMPENSE(-1) donnent exactement les mêmes chiffres sur les 100 graines, ce qui confirme la démonstration.
+- Elles convergent à chaque fois, en environ 21 tours : une petite majorité de départ est vue plus souvent, donc rejointe, donc renforcée. Un « effet boule de neige ».
+- RÉCOMPENSE(0) ne converge jamais. Avec une défaite à 0, une couleur qui a rapporté au moins un point garde un total positif, alors que l'autre couleur, jamais essayée, vaut 0 : l'agent ne change plus. Le choix des gains n'est donc pas un détail : il décide si la règle fonctionne.
+
+### Quelle couleur l'emporte ?
+
+Ni l'une ni l'autre : 57 rouges et 43 bleus sur 100 parties. Ce n'est pas un vrai avantage du rouge : pour 100 tirages à pile ou face, on s'attend à 50 ± 5 environ, et 57 reste dans les fluctuations normales du hasard. Rien dans le code ne favorise une couleur. Le jeu est symétrique, et c'est la couleur un peu plus nombreuse au départ, par hasard, qui entraîne les autres. La convention qui émerge est donc **arbitraire** : personne ne l'a choisie, et elle aurait pu être l'autre. C'est exactement ce qu'est une convention.
