@@ -3,21 +3,24 @@ import random
 COULEURS = ['R' , 'B']
 
 # 1) Les agents et la population(=une liste d'agents)
-def creer_population(n):
+def creer_population(n, part_tetus=0):
     population = []
+    nb_tetus = int(n * part_tetus)    
     for i in range(n):
-        #1er tour chaque agent porte une couleur au hasard 
-        couleur = random.choice(COULEURS)
-        agent = {'couleur' : couleur, 'memoire': []}
+        if i < nb_tetus:
+            # les premiers agents sont les tetus :rouges pour toujours
+            agent = {'couleur': 'R', 'memoire': [], 'tetu': True}
+        else:
+            couleur = random.choice(COULEURS)
+            agent = {'couleur': couleur, 'memoire': [], 'tetu': False}
         population.append(agent)
-    return population 
+    return population
 
-#vraie si tous les agents portent la meme couleur(la partie est finie)
 def tous_pareils(population):
     premiere = population[0]['couleur']
     for agent in population:
-        if agent['couleur'] !=premiere:
-            return False 
+        if agent['couleur'] != premiere:
+            return False
     return True
 
 GAIN_GAGNE = 1 # meme couleur que le partenaire 
@@ -46,23 +49,22 @@ def jouer_tour(population, regle, m, gain_perdu=GAIN_PERDU):
             b['memoire'].pop(0)
 
     for agent in population:
+        if agent['tetu']:
+            continue          # un tetu ne change jamais de couleur
         agent['couleur'] = regle(agent['memoire'], agent['couleur'])
 
 
 # 3) Une partie complète
-def jouer_partie(n, regle, m, max_tours, graine, gain_perdu=GAIN_PERDU):
-    random.seed(graine)              # même graine -> même partie
-    population = creer_population(n)
+def jouer_partie(n, regle, m, max_tours, graine, gain_perdu=GAIN_PERDU, part_tetus=0):
+    random.seed(graine)
+    population = creer_population(n, part_tetus)
 
     tours = 0
-    # on joue tant que tout le monde n'est pas pareil ET qu'on n'a pas atteint le max
+    # on joue tant que tout le monde n'est pas pareil et qu'on n'a pas atteint le max
     while not tous_pareils(population) and tours < max_tours:
         jouer_tour(population, regle, m, gain_perdu)
         tours += 1
 
     if tous_pareils(population):
         return tours, population[0]['couleur']   # convergé : tous ont cette couleur
-    return tours, None   
-
-
-    
+    return tours, None

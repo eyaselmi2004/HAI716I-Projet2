@@ -10,6 +10,7 @@
 | Nombre maximal de tours | 1000 | une partie qui n'a pas convergé après 1000 tours est comptée comme « non convergée » |
 | Graines | 0 à 99 (100 parties par configuration) | une seule partie dépend trop du hasard ; avec 100 on peut donner des moyennes et des pourcentages |
 | Égalité dans une règle | l'agent garde sa couleur | éviter de changer sans raison |
+| Déroulement d'un tour | d'abord toutes les paires jouent et remplissent leur mémoire, puis tous les agents mettent à jour leur couleur en même temps | personne ne change de couleur au milieu d'un tour ; ce choix explique aussi le résultat de l'étape 2 |
 
 ## 2. Étape 1 : le jeu de base
 
@@ -115,10 +116,6 @@ Une paire de même couleur ne change pas. Donc, avec ces deux règles, **le nomb
 
 **Laquelle converge le plus vite, laquelle le plus sûrement ?** La majorité, sur les deux critères : elle **renforce** la couleur majoritaire (effet boule de neige), alors que les deux nouvelles règles se contentent de **réagir au dernier partenaire**, ce qui échange les couleurs sans jamais rien accumuler. Une règle qui utilise toute sa mémoire (majorité) fait mieux qu'une règle qui n'utilise que le dernier tour.
 
-## Impasses
-
-**Impasse 1 : l'étape 1 se relançait pendant l'étape 2.** `etape2.py` importe la fonction `experience` de `etape1.py`, et Python exécute tout le fichier importé : l'étape 1 se relançait avant l'étape 2. Corrigé avec `if __name__ == '__main__':` dans `etape1.py`, pour que le bas du fichier ne s'exécute que si on lance directement `etape1.py`.
-
 ## 4. Étape 3 : modifications du jeu
 
 Les deux modifications sont appliquées à la majorité simple, la seule règle qui converge (étapes 1 et 2). Les autres paramètres restent ceux du protocole : 100 agents, 1000 tours maximum, graines 0 à 99.
@@ -140,3 +137,39 @@ Les têtus sont rouges, donc la population ne peut finir que **toute rouge** : l
 - **m = 3** : la majorité redevient possible, donc la population converge, plutôt vite car les agents réagissent à leurs trois dernières rencontres.
 - **m = 10** : comme l'étape 1, environ 21 tours.
 - **m = 30** : les agents tiennent compte de rencontres plus anciennes, ils réagissent plus lentement aux changements : je prédis une convergence **plus lente** qu'avec m = 10, mais toujours sûre.
+
+### Résultats
+
+Commande : `cd partie2` puis `py etape3.py` (majorité simple, 100 agents, 1000 tours max, graines 0 à 99)
+
+![Résultats de l'étape 3](captures/etape3.png)
+
+| Configuration | Convergées | Tours (moyenne / min / max) | Rouge / Bleu |
+|---|---|---|---|
+| Sans têtus, m = 10 (référence) | 100 / 100 | 21,3 / 9 / 43 | 57 / 43 |
+| 5 % de têtus rouges, m = 10 | 92 / 100 | 17,3 / 9 / 31 | 92 / 0 |
+| m = 1 | 0 / 100 | — | — |
+| m = 3 | 100 / 100 | 18,6 / 10 / 33 | 58 / 42 |
+| m = 10 | 100 / 100 | 21,3 / 9 / 43 | 57 / 43 |
+| m = 30 | 100 / 100 | 24,6 / 9 / 76 | 57 / 43 |
+
+Vérification : la ligne de référence donne les mêmes chiffres qu'à l'étape 1, donc l'ajout des têtus dans le code ne change rien quand il n'y en a pas.
+
+### Têtus : comparaison avec ma prédiction
+
+- Le bleu ne gagne jamais : **juste** (0 victoire bleue).
+- Le blocage avec 95 bleus face aux 5 têtus rouges : **juste**, mais il est rare (8 parties sur 100).
+- Environ la moitié de victoires rouges : **faux**. Le rouge gagne 92 fois sur 100, et plus vite (17,3 tours au lieu de 21,3).
+
+**Pourquoi.** Le rouge passe de 57 victoires sans têtus à 92 avec. (On ne peut pas comparer les parties une à une : avec des têtus, les 5 premiers agents ne tirent pas leur couleur au hasard, donc pour une même graine la population de départ n'est plus la même.) Au début de la partie, la population est proche de 50/50 : quelques agents suffisent à faire pencher la majorité d'un côté.
+
+### Mémoire : comparaison avec ma prédiction : juste
+
+- **m = 1** ne converge jamais : la majorité sur un seul partenaire, c'est l'imitation de l'étape 2, et le nombre de rouges reste fixe.
+- **m = 3** est la plus rapide (18,6 tours) ; **m = 30** est la plus lente (24,6 tours, jusqu'à 76).
+- Une mémoire longue contient de vieilles rencontres qui ne reflètent plus la population actuelle : les agents réagissent en retard aux changements, ce qui ralentit la convergence. Mais il faut au moins quelques souvenirs pour que la majorité ait un effet boule de neige : avec un seul, il n'y en a plus.
+- La couleur gagnante ne change presque pas avec m (57 ou 58 rouges) : avec les mêmes graines, la population de départ est la même, et c'est elle qui décide de la couleur.
+
+## Impasses
+
+**Impasse 1 : l'étape 1 se relançait pendant l'étape 2.** `etape2.py` importe la fonction `experience` de `etape1.py`, et Python exécute tout le fichier importé : l'étape 1 se relançait avant l'étape 2. Corrigé avec `if __name__ == '__main__':` dans `etape1.py`, pour que le bas du fichier ne s'exécute que si on lance directement `etape1.py`.
