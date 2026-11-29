@@ -50,3 +50,19 @@ def jouer_tour(population, regle, m):
         agent['couleur'] = regle(agent['memoire'], agent['couleur'])
 
 
+# 3) Une partie complète
+def jouer_partie(n, regle, m, max_tours, graine):
+    random.seed(graine)
+    population = creer_population(n)
+
+    tours = 0
+    while not tous_pareils(population) and tours < max_tours:
+        jouer_tour(population, regle, m)
+        tours += 1
+
+    if tous_pareils(population):
+        return tours, population[0]['couleur']
+    return tours, None
+
+
+    

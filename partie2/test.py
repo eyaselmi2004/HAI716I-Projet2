@@ -1,5 +1,5 @@
 import random 
-from jeu import creer_population, tous_pareils, jouer_tour
+from jeu import creer_population, tous_pareils, jouer_tour, jouer_partie
 
 random.seed(42)
 pop = creer_population(10)
@@ -18,4 +18,7 @@ jouer_tour(pop, garder, 10)
 for agent in pop:
     print (agent)
 
+
+print(jouer_partie(10, garder, 10, 50, 42))
+print(jouer_partie(10, garder, 10, 50, 42))
 
