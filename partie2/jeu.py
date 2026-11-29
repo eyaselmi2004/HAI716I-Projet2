@@ -21,48 +21,48 @@ def tous_pareils(population):
     return True
 
 GAIN_GAGNE = 1 # meme couleur que le partenaire 
-GAIN_PERDU = 0 #couleur diff
+GAIN_PERDU = -1 #couleur diff
 
 # 2) Un tour de jeu
 #regle: une fonction qui recoit(memoire,couleur_actuelle) et renvoie la nouvelle couleur
-def jouer_tour(population, regle, m): 
-    random.shuffle(population) # random.shuffle mélange la liste au hasard
-    for i in range (0, len(population), 2):
+def jouer_tour(population, regle, m, gain_perdu=GAIN_PERDU):
+    
+    random.shuffle(population)
+    for i in range(0, len(population), 2):
         a = population[i]
-        b = population[i+1]
-        if a['couleur']==b['couleur']:
-            gain = GAIN_GAGNE
-        else: 
-            gain = GAIN_PERDU
+        b = population[i + 1]
 
-    #chacun ne retient que ce qu'il a vu 
+        if a['couleur'] == b['couleur']:
+            gain = GAIN_GAGNE
+        else:
+            gain = gain_perdu
+
         a['memoire'].append((a['couleur'], b['couleur'], gain))
         b['memoire'].append((b['couleur'], a['couleur'], gain))
 
-    #memoire limitee: si elle dépasse m tours, on enlève le plus ancien
-        if len (a['memoire']) > m:
+        if len(a['memoire']) > m:
             a['memoire'].pop(0)
         if len(b['memoire']) > m:
             b['memoire'].pop(0)
 
-
-    for agent in population :
+    for agent in population:
         agent['couleur'] = regle(agent['memoire'], agent['couleur'])
 
 
 # 3) Une partie complète
-def jouer_partie(n, regle, m, max_tours, graine):
-    random.seed(graine)
+def jouer_partie(n, regle, m, max_tours, graine, gain_perdu=GAIN_PERDU):
+    random.seed(graine)              # même graine -> même partie
     population = creer_population(n)
 
     tours = 0
+    # on joue tant que tout le monde n'est pas pareil ET qu'on n'a pas atteint le max
     while not tous_pareils(population) and tours < max_tours:
-        jouer_tour(population, regle, m)
+        jouer_tour(population, regle, m, gain_perdu)
         tours += 1
 
     if tous_pareils(population):
-        return tours, population[0]['couleur']
-    return tours, None
+        return tours, population[0]['couleur']   # convergé : tous ont cette couleur
+    return tours, None   
 
 
     
