@@ -70,3 +70,21 @@ Commande : `cd partie2` puis `py etape1.py` (100 agents, mémoire 10, 1000 tours
 ### Quelle couleur l'emporte ?
 
 Ni l'une ni l'autre : 57 rouges et 43 bleus sur 100 parties. Ce n'est pas un vrai avantage du rouge : pour 100 tirages à pile ou face, on s'attend à 50 ± 5 environ, et 57 reste dans les fluctuations normales du hasard. Rien dans le code ne favorise une couleur. Le jeu est symétrique, et c'est la couleur un peu plus nombreuse au départ, par hasard, qui entraîne les autres. La convention qui émerge est donc **arbitraire** : personne ne l'a choisie, et elle aurait pu être l'autre. C'est exactement ce qu'est une convention.
+
+## 3. Étape 2 : nouvelles règles
+
+**GAGNE-RESTE, PERD-CHANGE**
+- *Fonctionnement* : si j'ai gagné au dernier tour, je garde ma couleur ; si j'ai perdu, je change.
+- *Origine* : c'est la stratégie PAVLOV (Nowak et Sigmund, 1993) qu'on retrouve dans le dilemme du prisonnier ; elle n'utilise que le dernier tour.
+- *Devrait bien marcher* : quand une couleur est déjà très majoritaire, les rares agents de l'autre couleur perdent presque toujours et changent.
+- *Devrait mal marcher* : quand deux agents de couleurs différentes se rencontrent, **les deux** changent, donc ils restent différents. Chaque agent rouge perdant devient bleu et chaque bleu perdant devient rouge : en moyenne, les deux mouvements se compensent, et il n'y a pas d'effet boule de neige.
+
+**IMITATION**
+- *Fonctionnement* : je prends la couleur de mon dernier partenaire.
+- *Origine* : c'est le « modèle du votant » (voter model), un modèle classique de formation d'opinion.
+- *Devrait bien marcher* : elle réagit très vite, une seule rencontre suffit pour changer.
+- *Devrait mal marcher* : elle ne renforce pas la majorité. Si 60 % des agents sont rouges, en moyenne 60 % des agents prendront rouge au tour suivant : la proportion ne bouge qu'à cause du hasard. Elle devrait converger, mais beaucoup plus lentement que la majorité.
+
+### Prédiction (écrite avant le lancement)
+
+Les deux nouvelles règles n'ont pas d'effet boule de neige : en moyenne, la proportion de rouges ne change pas d'un tour à l'autre, elle ne bouge que par hasard. Je prédis donc qu'elles seront **beaucoup plus lentes** que la majorité (bien plus que 21 tours en moyenne), et qu'une partie d'entre elles **ne convergera pas** avant 1000 tours, surtout GAGNE-RESTE, PERD-CHANGE. La majorité simple restera la plus rapide et la plus sûre. La couleur gagnante restera environ 50/50.
