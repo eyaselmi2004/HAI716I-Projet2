@@ -88,3 +88,33 @@ Ni l'une ni l'autre : 57 rouges et 43 bleus sur 100 parties. Ce n'est pas un vra
 ### Prédiction (écrite avant le lancement)
 
 Les deux nouvelles règles n'ont pas d'effet boule de neige : en moyenne, la proportion de rouges ne change pas d'un tour à l'autre, elle ne bouge que par hasard. Je prédis donc qu'elles seront **beaucoup plus lentes** que la majorité (bien plus que 21 tours en moyenne), et qu'une partie d'entre elles **ne convergera pas** avant 1000 tours, surtout GAGNE-RESTE, PERD-CHANGE. La majorité simple restera la plus rapide et la plus sûre. La couleur gagnante restera environ 50/50.
+
+### Résultats
+
+Commande : `cd partie2` puis `py etape2.py` (100 agents, mémoire 10, 1000 tours max, graines 0 à 99)
+
+![Résultats de l'étape 2](captures/etape2.png)
+
+| Règle | Convergées | Tours (moyenne / min / max) |
+|---|---|---|
+| MAJORITÉ (référence) | 100 / 100 | 21,3 / 9 / 43 |
+| GAGNE-RESTE, PERD-CHANGE | 0 / 100 | — |
+| IMITATION | 0 / 100 | — |
+
+### Comparaison avec ma prédiction
+
+- La majorité reste la plus rapide et la plus sûre : **juste**.
+- Les deux nouvelles règles sans effet boule de neige : **juste**.
+- Elles convergent lentement : **faux**. Elles ne convergent **jamais**, sur aucune des 100 graines.
+
+**Pourquoi elles ne convergent jamais.** Dans une paire rouge-bleu :
+- avec l'IMITATION, le rouge copie le bleu et le bleu copie le rouge : ils **échangent** leurs couleurs ;
+- avec GAGNE-RESTE, PERD-CHANGE, les deux ont perdu, donc les deux changent : ils **échangent** aussi leurs couleurs.
+
+Une paire de même couleur ne change pas. Donc, avec ces deux règles, **le nombre de rouges reste exactement le même à chaque tour** : s'il y a 52 rouges au départ, il y en a 52 pour toujours, et la convergence est impossible. J'avais prédit une marche au hasard lente, mais les deux agents d'une paire mettent à jour leur couleur en même temps et se croisent, donc il n'y a même pas de hasard dans le nombre de rouges.
+
+**Laquelle converge le plus vite, laquelle le plus sûrement ?** La majorité, sur les deux critères : elle **renforce** la couleur majoritaire (effet boule de neige), alors que les deux nouvelles règles se contentent de **réagir au dernier partenaire**, ce qui échange les couleurs sans jamais rien accumuler. Une règle qui utilise toute sa mémoire (majorité) fait mieux qu'une règle qui n'utilise que le dernier tour.
+
+## Impasses
+
+**Impasse 1 : l'étape 1 se relançait pendant l'étape 2.** `etape2.py` importe la fonction `experience` de `etape1.py`, et Python exécute tout le fichier importé : l'étape 1 se relançait avant l'étape 2. Corrigé avec `if __name__ == '__main__':` dans `etape1.py`, pour que le bas du fichier ne s'exécute que si on lance directement `etape1.py`.

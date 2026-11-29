@@ -37,4 +37,22 @@ REGLES_COURS = {
     'RECOMPENSE': recompense_cumulee,
 }
 
+# Étape 2 : règles absentes du cours
+#gagne-reste, perd-change
+def gagne_reste_perd_change(memoire, couleur):
+    if len(memoire) == 0:
+        return couleur                    # pas encore joué :on garde
+    dernier_gain = memoire[-1][2]         # [-1] = dernier tour, [2] = le gain
+    if dernier_gain > 0:
+        return couleur                    # gagné -> je reste
+    if couleur == 'R':                    # perdu -> je change
+        return 'B'
+    return 'R'
+
+
+# imitation(modèle du votant) : je prends la couleur de mon dernier partenaire
+def imitation(memoire, couleur):
+    if len(memoire) == 0:
+        return couleur
+    return memoire[-1][1]     
   

@@ -1,17 +1,20 @@
 #100 parties (graines 0 à 99) pour chaque configuration
 #lancer : py etape1.py
 
+
+
 from jeu import jouer_partie
 from regles import majorite_simple, recompense_cumulee
 
-N = 100 #nbr d'agents
-M = 10 #longeur de la memoire
-MAX_TOURS = 1000 
+N = 100            # nbr d'agents
+M = 10             # longueur de la mémoire
+MAX_TOURS = 1000   
 GRAINES = range(100)
+
 
 def experience(nom, regle, gain_perdu):
     tours_convergees = []   # nbr de tours des parties qui ont convergé
-    rouge = 0             # nbr de parties gagnées par le rouge
+    rouge = 0               # nbr de parties gagnées par le rouge
     bleu = 0
     non_convergees = 0
     for graine in GRAINES:
@@ -36,6 +39,9 @@ def experience(nom, regle, gain_perdu):
     print()
 
 
-experience("MAJORITE", majorite_simple, -1)
-experience("RECOMPENSE (défaite = -1)", recompense_cumulee, -1)
-experience("RECOMPENSE (défaite = 0)", recompense_cumulee, 0)
+# ces lignes ne s'exécutent que si on lance "py etape1.py"
+# (pas quand etape2.py importe la fonction experience)
+if __name__ == '__main__':
+    experience("MAJORITE", majorite_simple, -1)
+    experience("RECOMPENSE (défaite = -1)", recompense_cumulee, -1)
+    experience("RECOMPENSE (défaite = 0)", recompense_cumulee, 0)
