@@ -118,3 +118,25 @@ Une paire de même couleur ne change pas. Donc, avec ces deux règles, **le nomb
 ## Impasses
 
 **Impasse 1 : l'étape 1 se relançait pendant l'étape 2.** `etape2.py` importe la fonction `experience` de `etape1.py`, et Python exécute tout le fichier importé : l'étape 1 se relançait avant l'étape 2. Corrigé avec `if __name__ == '__main__':` dans `etape1.py`, pour que le bas du fichier ne s'exécute que si on lance directement `etape1.py`.
+
+## 4. Étape 3 : modifications du jeu
+
+Les deux modifications sont appliquées à la majorité simple, la seule règle qui converge (étapes 1 et 2). Les autres paramètres restent ceux du protocole : 100 agents, 1000 tours maximum, graines 0 à 99.
+
+| Modification | Paramètres | Pourquoi ce choix |
+|---|---|---|
+| **Têtus** | 5 % des agents (5 sur 100) portent toujours du rouge et ne changent jamais | Tester si une petite minorité qui ne bouge jamais peut imposer sa couleur à toute la population, ou au contraire l'empêcher de se mettre d'accord. |
+| **Mémoire** | longueur de la mémoire m = 1, 3, 10, 30 | La majorité utilise toute la mémoire : sa longueur devrait changer la vitesse. Avec m = 1, la majorité devient la même règle que l'imitation de l'étape 2. |
+
+Je n'ai pas choisi le voisinage, qui demande d'écrire une grille, ni les gains asymétriques, faute de temps.
+
+### Prédiction 1 : têtus (écrite avant le lancement)
+
+Les têtus sont rouges, donc la population ne peut finir que **toute rouge** : le bleu ne peut jamais gagner. Mais je ne pense pas que le rouge gagne à chaque fois. Si, au départ, le hasard donne une majorité bleue, les agents bleus ne voient un rouge que rarement (les 5 têtus et quelques autres), donc la majorité les garde en bleu : la population se bloque avec 95 bleus et 5 têtus rouges, et la partie **ne converge pas**. Je prédis donc qu'**environ la moitié des parties** convergeront vers le rouge (un peu plus que la moitié, car les têtus font pencher le départ vers le rouge), et que les autres ne convergeront pas.
+
+### Prédiction 2 : mémoire (écrite avant le lancement)
+
+- **m = 1** : la majorité sur un seul partenaire, c'est prendre la couleur du dernier partenaire, donc exactement l'IMITATION de l'étape 2. Elle **ne convergera jamais** (le nombre de rouges reste fixe).
+- **m = 3** : la majorité redevient possible, donc la population converge, plutôt vite car les agents réagissent à leurs trois dernières rencontres.
+- **m = 10** : comme l'étape 1, environ 21 tours.
+- **m = 30** : les agents tiennent compte de rencontres plus anciennes, ils réagissent plus lentement aux changements : je prédis une convergence **plus lente** qu'avec m = 10, mais toujours sûre.
